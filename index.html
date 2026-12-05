@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Iskandar | HCI Digital Portfolio</title>
 <meta name="description" content="Portfolio of Muhammad Iskandar, Computer Science (Software Development) student at UTeM looking for a software development internship.">
-<meta name="theme-color" content="#16181b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%232dd4bf'%3EMI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#EDF2EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1B1A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%2314B8A6'%3EMI%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="cursor-glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor-ring" aria-hidden="true"></div>
 <header class="sidebar" id="sidebar">
   <a class="brand" href="index.html" aria-label="Muhammad Iskandar — home">
-    <img class="avatar" src="assets/images/photo.jpg" alt="Portrait photo of Muhammad Iskandar">
+    <span class="halftone ph-avatar"><img src="assets/images/photo.jpg" alt="Portrait photo of Muhammad Iskandar" width="124" height="124"></span>
     <span>
       <span class="brand-name">Muhammad Iskandar</span>
       <span class="brand-role">Computer Science (Software Development) student at UTeM</span>
     </span>
   </a>
-  <span class="open-badge"><span class="pulse-dot" aria-hidden="true"></span>Looking for a software development internship</span>
+  <span class="open-badge"><span class="pulse-dot" aria-hidden="true"></span>Open to internship</span>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="toggle-label">Menu</span></button>
   <nav class="nav" id="site-nav" aria-label="Main navigation"><ul>
     <li><a href="index.html" aria-current="page"><span class="num">01</span><span class="bar" aria-hidden="true"></span>Home</a></li><li><a href="about.html"><span class="num">02</span><span class="bar" aria-hidden="true"></span>About</a></li><li><a href="academic.html"><span class="num">03</span><span class="bar" aria-hidden="true"></span>Academic</a></li><li><a href="projects.html"><span class="num">04</span><span class="bar" aria-hidden="true"></span>Projects</a></li><li><a href="qualities.html"><span class="num">05</span><span class="bar" aria-hidden="true"></span>Qualities</a></li><li><a href="contact.html"><span class="num">06</span><span class="bar" aria-hidden="true"></span>Contact</a></li>
@@ -38,9 +39,9 @@
 <div class="main">
 <main class="content" id="main" tabindex="-1">
 <section class="hero">
-  <span class="hello reveal">Hi, my name is</span>
-  <h1 class="reveal"><span class="grad">Muhammad Iskandar</span></h1>
-  <p class="typed-line reveal" data-typing='[&quot;Computer Science (Software Development) student&quot;, &quot;Seeking a software development internship&quot;, &quot;Algorithms \u00b7 Operating systems \u00b7 Distributed systems \u00b7 AI&quot;]'><span class="sr-only">Computer Science (Software Development) student seeking a software development internship</span><span class="typed" aria-hidden="true">Computer Science (Software Development) student</span><span class="caret" aria-hidden="true"></span></p>
+  <span class="hello label-mono reveal">Hi, my name is</span>
+  <h1 class="hero-name reveal"><span class="first">Muhammad</span> <em>Iskandar</em></h1>
+  <p class="role reveal">Computer Science (Software Development) student seeking a software development internship</p>
   <p class="lead reveal">I&#x27;m Muhammad Iskandar, a Computer Science (Software Development) student at UTeM with a CGPA of 3.55. I build software across algorithms, operating systems, distributed systems, and AI, and I&#x27;m looking for a software development internship.</p>
   <div class="btn-row reveal">
     <a class="btn btn-primary" href="projects.html">View my projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
@@ -48,8 +49,17 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="stats-h">
-  <h2 class="section-title reveal" id="stats-h">At a glance</h2>
+<div class="ticker" role="group" aria-label="Focus areas: algorithms, operating systems, distributed systems, AI">
+  <div class="ticker-track">
+    <ul class="ticker-group"><li>Algorithms</li><li>Operating systems</li><li>Distributed systems</li><li>AI</li></ul>
+    <ul class="ticker-group" aria-hidden="true"><li>Algorithms</li><li>Operating systems</li><li>Distributed systems</li><li>AI</li></ul>
+  </div>
+</div>
+
+<div class="stack">
+<section class="panel panel-glance" aria-labelledby="stats-h">
+  <span class="section-label" aria-hidden="true">01 / Overview</span>
+  <h2 class="section-title" id="stats-h">At a glance</h2>
   <div class="stats">
     <div class="stat reveal"><span class="num" data-count="3.55" data-decimals="2">3.55</span><span class="label">Current CGPA at UTeM</span></div>
     <div class="stat reveal"><span class="num" data-count="9">9</span><span class="label">Projects built</span></div>
@@ -58,15 +68,18 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="feat-h">
-  <h2 class="section-title reveal" id="feat-h">Featured projects</h2>
+<section class="panel panel-featured" aria-labelledby="feat-h">
+  <span class="section-label" aria-hidden="true">02 / Selected work</span>
+  <h2 class="section-title" id="feat-h">Featured projects</h2>
   <div class="grid grid-3">
-    <article class="card project-card reveal" ><div class="thumb"><img src="assets/images/court-1.jpg" alt="Sport Court Booking System add-booking form with a main menu, booking statistics and court hourly rates" loading="lazy"></div><div class="body"><div class="tags"><span class="tag">Semester 2 · Year 1</span><span class="tag muted">Screenshots</span></div><h3><a href="project-detail.html?p=sport-court">Sport Court Booking System</a></h3><p class="summary"><strong>Data Structure and Algorithm.</strong> Built a court reservation system applying core data structures and algorithms to manage booking records, scheduling, and conflict-free slot allocation.</p><p class="tools"><strong>Tools:</strong> C++, Visual Studio, Git, GitHub</p><span class="more" aria-hidden="true">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article><article class="card project-card reveal" ><div class="thumb"><img src="assets/images/masakgram-1.jpg" alt="Masakgram desktop dashboard listing transcripts with Instagram reel IDs, influencer, Whisper model and file names" loading="lazy"></div><div class="body"><div class="tags"><span class="tag">Semester 2 · Year 2</span><span class="tag muted">Screenshots</span></div><h3><a href="project-detail.html?p=masakgram">Masakgram</a></h3><p class="summary"><strong>Distributed Application Development.</strong> Developed a distributed recipe-sharing application with client–server architecture and synchronised data handling across components.</p><p class="tools"><strong>Tools:</strong> VS Code, Supabase, PostgreSQL, Postman, GitHub</p><span class="more" aria-hidden="true">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article><article class="card project-card reveal" ><div class="thumb"><img src="assets/images/reloop-1.jpg" alt="ReLoop AI landing page with the headline Smarter recycling starts with better sorting" loading="lazy"></div><div class="body"><div class="tags"><span class="tag">Semester 2 · Year 2</span><span class="tag muted">Screenshots</span></div><h3><a href="project-detail.html?p=reloop-ai">ReLoop AI Smart Recycling Platform</a></h3><p class="summary"><strong>Artificial Intelligence.</strong> Developed an AI-driven recycling platform prototype that applies machine learning concepts to classify and sort recyclable materials.</p><p class="tools"><strong>Tools:</strong> VS Code, GitHub</p><span class="more" aria-hidden="true">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
+    <article class="card project-card reveal" ><div class="thumb"><img src="assets/images/court-1.jpg" alt="Sport Court Booking System add-booking form with a main menu, booking statistics and court hourly rates" loading="lazy"></div><div class="body"><div class="tags"><span class="tag">Semester 2 · Year 1</span><span class="tag muted">Screenshots</span></div><h3><a href="project-detail.html?p=sport-court">Sport Court Booking System</a></h3><p class="summary"><strong>Data Structure and Algorithm.</strong> Built a court reservation system applying core data structures and algorithms to manage booking records, scheduling, and conflict-free slot allocation.</p><span class="more" aria-hidden="true">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article><article class="card project-card reveal" ><div class="thumb"><img src="assets/images/masakgram-1.jpg" alt="Masakgram desktop dashboard listing transcripts with Instagram reel IDs, influencer, Whisper model and file names" loading="lazy"></div><div class="body"><div class="tags"><span class="tag">Semester 2 · Year 2</span><span class="tag muted">Screenshots</span></div><h3><a href="project-detail.html?p=masakgram">Masakgram</a></h3><p class="summary"><strong>Distributed Application Development.</strong> Developed a distributed recipe-sharing application with client–server architecture and synchronised data handling across components.</p><span class="more" aria-hidden="true">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article><article class="card project-card reveal" ><div class="thumb"><img src="assets/images/reloop-1.jpg" alt="ReLoop AI landing page with the headline Smarter recycling starts with better sorting" loading="lazy"></div><div class="body"><div class="tags"><span class="tag">Semester 2 · Year 2</span><span class="tag muted">Screenshots</span></div><h3><a href="project-detail.html?p=reloop-ai">ReLoop AI Smart Recycling Platform</a></h3><p class="summary"><strong>Artificial Intelligence.</strong> Developed an AI-driven recycling platform prototype that applies machine learning concepts to classify and sort recyclable materials.</p><span class="more" aria-hidden="true">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
   </div>
-  <div class="btn-row reveal"><a class="btn" href="projects.html">See all projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  <div class="btn-row reveal"><a class="btn" href="projects.html">See all projects  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
 </section>
+</div>
 
 <section class="section" aria-labelledby="explore-h">
+  <span class="section-label" aria-hidden="true">03 / Navigate</span>
   <h2 class="section-title reveal" id="explore-h">Explore the portfolio</h2>
   <div class="grid grid-3">
     <a class="card quick-link reveal" href="about.html"><span class="ql-title">About me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ql-desc">Who I am and what I work on.</span></a><a class="card quick-link reveal" href="academic.html"><span class="ql-title">Academic history<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ql-desc">UTeM, matriculation, SPM, MUET and my Excel certificate.</span></a><a class="card quick-link reveal" href="projects.html"><span class="ql-title">Projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ql-desc">Nine university projects, six with screenshots.</span></a><a class="card quick-link reveal" href="qualities.html"><span class="ql-title">Personal qualities<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ql-desc">Five qualities, each with a real example.</span></a><a class="card quick-link reveal" href="contact.html"><span class="ql-title">Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ql-desc">Email, LinkedIn, GitHub and city.</span></a>
@@ -75,6 +88,7 @@
 </main>
 <footer class="site-footer">
   <span>&copy; 2026 Muhammad Iskandar</span>
+  <span class="local-time"><span class="dot" aria-hidden="true"></span>Kuala Lumpur <time id="kl-time">--:--:--</time> MYT</span>
   <span>BITM2313 Human-Computer Interaction portfolio · Plain HTML, CSS &amp; JavaScript</span>
 </footer>
 </div>

@@ -26,45 +26,93 @@
     });
   }
 
-  /* ---------- Cursor-following teal glow ---------- */
-  var glow = $(".cursor-glow");
-  if (glow && !reduceMotion && window.matchMedia("(hover: hover)").matches) {
-    var raf = null, mx = 0, my = 0;
-    window.addEventListener("pointermove", function (e) {
-      mx = e.clientX; my = e.clientY;
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        glow.style.setProperty("--mx", mx + "px");
-        glow.style.setProperty("--my", my + "px");
-        raf = null;
-      });
-    }, { passive: true });
+  /* ---------- Scroll progress bar ---------- */
+  var bar = $(".progress span");
+  if (bar) {
+    var ticking = false;
+    var updateBar = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(Math.max(h.scrollTop / max, 0), 1) : 0) + ")";
+      ticking = false;
+    };
+    var requestBar = function () { if (!ticking) { ticking = true; requestAnimationFrame(updateBar); } };
+    window.addEventListener("scroll", requestBar, { passive: true });
+    window.addEventListener("resize", requestBar);
+    updateBar();
   }
 
-  /* ---------- Typing effect ---------- */
-  var typedHost = $("[data-typing]");
-  if (typedHost) {
-    var phrases;
-    try { phrases = JSON.parse(typedHost.getAttribute("data-typing")); } catch (err) { phrases = []; }
-    var out = $(".typed", typedHost);
-    if (phrases.length && out) {
-      if (reduceMotion) {
-        out.textContent = phrases[0];
-        var c = $(".caret", typedHost); if (c) c.hidden = true;
-      } else {
-        var pi = 0, ci = 0, deleting = false;
-        var tick = function () {
-          var word = phrases[pi];
-          ci += deleting ? -1 : 1;
-          out.textContent = word.slice(0, ci);
-          var delay = deleting ? 28 : 62;
-          if (!deleting && ci === word.length) { deleting = true; delay = 1800; }
-          else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 350; }
-          setTimeout(tick, delay);
-        };
-        tick();
-      }
+  /* ---------- Custom cursor ring (fine pointers only) ---------- */
+  var ring = $(".cursor-ring");
+  if (ring && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.documentElement.classList.add("has-ring");
+    var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    var loop = function () {
+      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+      ring.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) requestAnimationFrame(loop); else running = false;
+    };
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      if (!ring.classList.contains("on")) { cx = tx = e.clientX; cy = ty = e.clientY; ring.classList.add("on"); }
+      tx = e.clientX; ty = e.clientY;
+      if (!running) { running = true; requestAnimationFrame(loop); }
+      ring.classList.toggle("is-hover", !!e.target.closest("a, button, [data-lightbox], summary, input, select, textarea"));
+    }, { passive: true });
+    document.addEventListener("pointerdown", function () { ring.classList.add("is-down"); });
+    document.addEventListener("pointerup", function () { ring.classList.remove("is-down"); });
+    document.documentElement.addEventListener("pointerleave", function () { ring.classList.remove("on"); });
+  }
+
+  /* ---------- Live local time (Malaysia) ---------- */
+  var clock = $("#kl-time");
+  if (clock) {
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kuala_Lumpur", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    } catch (err) { fmt = null; }
+    if (fmt) {
+      var tickClock = function () {
+        var now = new Date();
+        clock.textContent = fmt.format(now);
+        clock.setAttribute("datetime", now.toISOString());
+      };
+      tickClock();
+      setInterval(tickClock, 1000);
     }
+  }
+
+  /* ---------- Word-by-word text reveal ---------- */
+  var wordBlocks = $$(".words");
+  if (wordBlocks.length && !reduceMotion) {
+    var groups = wordBlocks.map(function (el) {
+      var words = el.textContent.trim().split(/\s+/);
+      el.textContent = "";
+      var spans = words.map(function (w, i) {
+        var sp = document.createElement("span");
+        sp.className = "w"; sp.textContent = w;
+        el.appendChild(sp);
+        if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+        return sp;
+      });
+      return { el: el, spans: spans };
+    });
+    var wTicking = false;
+    var paint = function () {
+      var vh = window.innerHeight;
+      groups.forEach(function (g) {
+        var r = g.el.getBoundingClientRect();
+        var center = r.top + r.height / 2;
+        var p = Math.min(Math.max((vh * 0.92 - center) / (vh * 0.62), 0), 1);
+        var n = Math.round(p * g.spans.length);
+        g.spans.forEach(function (sp, i) { sp.classList.toggle("lit", i < n); });
+      });
+      wTicking = false;
+    };
+    var reqPaint = function () { if (!wTicking) { wTicking = true; requestAnimationFrame(paint); } };
+    window.addEventListener("scroll", reqPaint, { passive: true });
+    window.addEventListener("resize", reqPaint);
+    paint();
   }
 
   /* ---------- Fade-up on scroll ---------- */
@@ -133,6 +181,26 @@
       if (count) count.textContent = "Showing " + shown + " of " + cards.length + " projects";
     });
   }
+
+  /* ---------- Tools I've used: category filter ---------- */
+  $$("[data-tool-filters]").forEach(function (bar) {
+    var scope = bar.closest(".tools-used") || document;
+    var chips = $$(".tool-chip", scope);
+    var status = $(".tool-count", scope);
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-tool-filter]");
+      if (!btn) return;
+      $$("button[data-tool-filter]", bar).forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      var f = btn.getAttribute("data-tool-filter");
+      var shown = 0;
+      chips.forEach(function (c) {
+        var match = f === "all" || c.getAttribute("data-cat") === f;
+        c.hidden = !match;
+        if (match) shown++;
+      });
+      if (status) status.textContent = "Showing " + shown + " of " + chips.length + " tools";
+    });
+  });
 
   /* ---------- Lightbox (images) ---------- */
   var dlg = $("#lightbox");
@@ -214,10 +282,15 @@
       return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
     };
 
+    var accentTitle = function (t) {
+      var m = String(t).match(/^(.*\s)(\S+)$/);
+      return m ? esc(m[1]) + "<em>" + esc(m[2]) + "</em>" : "<em>" + esc(t) + "</em>";
+    };
+
     if (idx === -1) {
       document.title = "Project not found | Muhammad Iskandar";
       detail.innerHTML =
-        '<div class="page-head"><span class="eyebrow">Project detail</span><h1 class="page-title">Choose a project</h1>' +
+        '<div class="page-head"><span class="eyebrow">Project detail</span><h1 class="page-title">Choose a <em>project</em></h1>' +
         '<p class="lead">That project could not be found. Pick one from the list below or go back to all projects.</p></div>' +
         '<ul class="grid grid-3" style="list-style:none;padding:0">' +
         list.map(function (p) {
@@ -252,11 +325,10 @@
       detail.innerHTML =
         '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(p.title) + "</span></nav>" +
         '<div class="page-head reveal"><span class="eyebrow">' + esc(p.course) + "</span>" +
-        '<h1 class="page-title">' + esc(p.title) + "</h1>" +
+        '<h1 class="page-title">' + accentTitle(p.title) + "</h1>" +
         (p.subtitle ? '<p class="lead">' + esc(p.subtitle) + "</p>" : "") +
         '<div class="tags"><span class="tag">' + esc(p.semester) + '</span><span class="tag muted">' + (p.images.length ? p.images.length + " screenshot" + (p.images.length > 1 ? "s" : "") : "Written summary") + "</span></div>" +
-        '<p class="detail-summary">' + esc(p.summary) + "</p>" +
-        '<p class="tools"><strong>Tools:</strong> ' + esc(p.tools.join(", ")) + "</p></div>" +
+        '<p class="detail-summary">' + esc(p.summary) + "</p></div>" +
         '<section class="section"><h2 class="section-title reveal">' + (p.images.length ? "Screenshots" : "Overview") + "</h2>" + shots + "</section>" +
         skills +
         '<nav class="pager" aria-label="Other projects">' +

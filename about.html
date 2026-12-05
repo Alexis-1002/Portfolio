@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | Muhammad Iskandar</title>
 <meta name="description" content="About Muhammad Iskandar: a UTeM Computer Science (Software Development) student building software across algorithms, operating systems, distributed systems and AI.">
-<meta name="theme-color" content="#16181b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%232dd4bf'%3EMI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#EDF2EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1B1A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%2314B8A6'%3EMI%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="cursor-glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor-ring" aria-hidden="true"></div>
 <header class="sidebar" id="sidebar">
   <a class="brand" href="index.html" aria-label="Muhammad Iskandar — home">
-    <img class="avatar" src="assets/images/photo.jpg" alt="Portrait photo of Muhammad Iskandar">
+    <span class="halftone ph-avatar"><img src="assets/images/photo.jpg" alt="Portrait photo of Muhammad Iskandar" width="124" height="124"></span>
     <span>
       <span class="brand-name">Muhammad Iskandar</span>
       <span class="brand-role">Computer Science (Software Development) student at UTeM</span>
     </span>
   </a>
-  <span class="open-badge"><span class="pulse-dot" aria-hidden="true"></span>Looking for a software development internship</span>
+  <span class="open-badge"><span class="pulse-dot" aria-hidden="true"></span>Open to internship</span>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="toggle-label">Menu</span></button>
   <nav class="nav" id="site-nav" aria-label="Main navigation"><ul>
     <li><a href="index.html"><span class="num">01</span><span class="bar" aria-hidden="true"></span>Home</a></li><li><a href="about.html" aria-current="page"><span class="num">02</span><span class="bar" aria-hidden="true"></span>About</a></li><li><a href="academic.html"><span class="num">03</span><span class="bar" aria-hidden="true"></span>Academic</a></li><li><a href="projects.html"><span class="num">04</span><span class="bar" aria-hidden="true"></span>Projects</a></li><li><a href="qualities.html"><span class="num">05</span><span class="bar" aria-hidden="true"></span>Qualities</a></li><li><a href="contact.html"><span class="num">06</span><span class="bar" aria-hidden="true"></span>Contact</a></li>
@@ -39,12 +40,12 @@
 <main class="content" id="main" tabindex="-1">
 <div class="page-head">
   <span class="eyebrow reveal">About me</span>
-  <h1 class="page-title reveal">Hello, I'm Iskandar.</h1>
+  <h1 class="page-title reveal">Hello, I'm <em>Iskandar</em>.</h1>
 </div>
 <section class="section about-grid" aria-labelledby="who-h">
   <div>
     <h2 class="sr-only" id="who-h">Who I am</h2>
-    <p class="lead reveal" style="color:var(--text)">I&#x27;m Muhammad Iskandar, a Computer Science (Software Development) student at UTeM with a CGPA of 3.55. I build software across algorithms, operating systems, distributed systems, and AI, and I&#x27;m looking for a software development internship.</p>
+    <p class="words" id="about-lead">I&#x27;m Muhammad Iskandar, a Computer Science (Software Development) student at UTeM with a CGPA of 3.55. I build software across algorithms, operating systems, distributed systems, and AI, and I&#x27;m looking for a software development internship.</p>
     <dl class="facts reveal">
       <dt>Full name</dt><dd>Muhammad Iskandar Bin Alfii Shahrin</dd>
       <dt>Programme</dt><dd>Bachelor of Science in Computer Science (Software Development) with Honours, UTeM</dd>
@@ -57,7 +58,7 @@
       <a class="btn" href="contact.html">Contact me</a>
     </div>
   </div>
-  <div class="portrait reveal"><img src="assets/images/photo.jpg" alt="Portrait of Muhammad Iskandar wearing a black polo shirt"></div>
+  <div class="portrait halftone reveal"><img src="assets/images/photo.jpg" alt="Portrait of Muhammad Iskandar wearing a black polo shirt"></div>
 </section>
 
 <section class="section" aria-labelledby="areas-h">
@@ -66,9 +67,17 @@
     <div class="card focus-card reveal"><span class="tag">Algorithms</span><p>Sport Court Booking System and MergeSort Time & Memory Analyzer</p><a class="focus-link" href="project-detail.html?p=sport-court">View project <svg width="16" height="16" style="vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="card focus-card reveal"><span class="tag">Operating systems</span><p>SecureNet: a private virtual network with DHCP, SFTP, web and database services</p><a class="focus-link" href="project-detail.html?p=securenet">View project <svg width="16" height="16" style="vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="card focus-card reveal"><span class="tag">Distributed systems</span><p>Masakgram: a distributed recipe-sharing application</p><a class="focus-link" href="project-detail.html?p=masakgram">View project <svg width="16" height="16" style="vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="card focus-card reveal"><span class="tag">AI</span><p>ReLoop AI Smart Recycling Platform</p><a class="focus-link" href="project-detail.html?p=reloop-ai">View project <svg width="16" height="16" style="vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
   </div>
 </section>
+
+<section class="section tools-used tools-compact" aria-labelledby="tools-h">
+  <h2 class="section-title reveal" id="tools-h">Tools I&#x27;ve used</h2>
+  <div class="filters reveal" data-tool-filters role="group" aria-label="Filter tools by category"><button class="chip" type="button" data-tool-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-tool-filter="ide" aria-pressed="false">Editors and IDEs</button><button class="chip" type="button" data-tool-filter="vcs" aria-pressed="false">Version control</button><button class="chip" type="button" data-tool-filter="data" aria-pressed="false">Data and backend</button><button class="chip" type="button" data-tool-filter="test" aria-pressed="false">Testing and virtualisation</button><button class="chip" type="button" data-tool-filter="lang" aria-pressed="false">Languages</button></div>
+  <p class="result-count tool-count" role="status" aria-live="polite">Showing 13 of 13 tools</p>
+  <ul class="tool-grid reveal"><li class="tool-chip" data-cat="ide"><span class="tool-name">VS Code</span><span class="tool-cat">Editors and IDEs</span></li><li class="tool-chip" data-cat="ide"><span class="tool-name">Visual Studio</span><span class="tool-cat">Editors and IDEs</span></li><li class="tool-chip" data-cat="ide"><span class="tool-name">Eclipse</span><span class="tool-cat">Editors and IDEs</span></li><li class="tool-chip" data-cat="ide"><span class="tool-name">Android Studio</span><span class="tool-cat">Editors and IDEs</span></li><li class="tool-chip" data-cat="vcs"><span class="tool-name">Git</span><span class="tool-cat">Version control</span></li><li class="tool-chip" data-cat="vcs"><span class="tool-name">GitHub</span><span class="tool-cat">Version control</span></li><li class="tool-chip" data-cat="data"><span class="tool-name">Supabase</span><span class="tool-cat">Data and backend</span></li><li class="tool-chip" data-cat="data"><span class="tool-name">PostgreSQL</span><span class="tool-cat">Data and backend</span></li><li class="tool-chip" data-cat="data"><span class="tool-name">Oracle</span><span class="tool-cat">Data and backend</span></li><li class="tool-chip" data-cat="data"><span class="tool-name">Laragon</span><span class="tool-cat">Data and backend</span></li><li class="tool-chip" data-cat="test"><span class="tool-name">Postman</span><span class="tool-cat">Testing and virtualisation</span></li><li class="tool-chip" data-cat="test"><span class="tool-name">Oracle VirtualBox</span><span class="tool-cat">Testing and virtualisation</span></li><li class="tool-chip" data-cat="lang"><span class="tool-name">C++</span><span class="tool-cat">Languages</span></li></ul>
+</section>
 </main>
 <footer class="site-footer">
   <span>&copy; 2026 Muhammad Iskandar</span>
+  <span class="local-time"><span class="dot" aria-hidden="true"></span>Kuala Lumpur <time id="kl-time">--:--:--</time> MYT</span>
   <span>BITM2313 Human-Computer Interaction portfolio · Plain HTML, CSS &amp; JavaScript</span>
 </footer>
 </div>

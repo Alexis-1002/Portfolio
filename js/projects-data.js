@@ -7,10 +7,6 @@ window.PROJECTS = [
     "course": "Programming Technique",
     "semester": "Semester 1 · Year 1",
     "summary": "Developed a console-based scoreboard application that tracks futsal match scores and handles match-state transitions such as score updates, resets, and tie-breaks.",
-    "tools": [
-      "C++",
-      "Visual Studio"
-    ],
     "images": [
       {
         "src": "assets/images/futsal-1.jpg",
@@ -39,12 +35,6 @@ window.PROJECTS = [
     "course": "Data Structure and Algorithm",
     "semester": "Semester 2 · Year 1",
     "summary": "Built a court reservation system applying core data structures and algorithms to manage booking records, scheduling, and conflict-free slot allocation.",
-    "tools": [
-      "C++",
-      "Visual Studio",
-      "Git",
-      "GitHub"
-    ],
     "images": [
       {
         "src": "assets/images/court-1.jpg",
@@ -74,12 +64,6 @@ window.PROJECTS = [
     "course": "Workshop 1",
     "semester": "Semester 1 · Year 2",
     "summary": "Designed and implemented a laundry shop management system covering order intake, service tracking, and day-to-day shop workflows.",
-    "tools": [
-      "VS Code",
-      "Laragon",
-      "Git",
-      "GitHub"
-    ],
     "images": [
       {
         "src": "assets/images/washease-1.png",
@@ -108,10 +92,6 @@ window.PROJECTS = [
     "course": "Object-oriented programming",
     "semester": "Semester 1 · Year 2",
     "summary": "Developed a clinic management application using object-oriented design to handle patient records, appointments, and administrative processes.",
-    "tools": [
-      "Eclipse",
-      "Oracle"
-    ],
     "images": [
       {
         "src": "assets/images/nexus-1.jpg",
@@ -136,10 +116,6 @@ window.PROJECTS = [
     "course": "Algorithm Analysis",
     "semester": "Semester 1 · Year 2",
     "summary": "Built a benchmarking tool that measures and compares the runtime and memory usage of MergeSort across varying input sizes and validates results against theoretical complexity.",
-    "tools": [
-      "C++",
-      "Visual Studio"
-    ],
     "images": [],
     "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 20V4m0 16h16\"/><rect x=\"7\" y=\"12\" width=\"3\" height=\"5\" rx=\"0.5\"/><rect x=\"12\" y=\"8\" width=\"3\" height=\"9\" rx=\"0.5\"/><rect x=\"17\" y=\"5\" width=\"3\" height=\"12\" rx=\"0.5\"/></svg>",
     "qualities": []
@@ -151,9 +127,6 @@ window.PROJECTS = [
     "course": "Operating System",
     "semester": "Semester 1 · Year 2",
     "summary": "Configured a private virtual network integrating DHCP, SFTP, web, and database services, demonstrating secure multi-service deployment and network administration.",
-    "tools": [
-      "Oracle VirtualBox"
-    ],
     "images": [],
     "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z\"/><path d=\"m9 12 2 2 4-4\"/></svg>",
     "qualities": [
@@ -170,13 +143,6 @@ window.PROJECTS = [
     "course": "Distributed Application Development",
     "semester": "Semester 2 · Year 2",
     "summary": "Developed a distributed recipe-sharing application with client–server architecture and synchronised data handling across components.",
-    "tools": [
-      "VS Code",
-      "Supabase",
-      "PostgreSQL",
-      "Postman",
-      "GitHub"
-    ],
     "images": [
       {
         "src": "assets/images/masakgram-1.jpg",
@@ -205,11 +171,6 @@ window.PROJECTS = [
     "course": "Software Verification and Validation",
     "semester": "Semester 2 · Year 2",
     "summary": "Applied structured verification and validation techniques across multiple functional domains, designing and executing test cases to identify defects before release.",
-    "tools": [
-      "VS Code",
-      "Postman",
-      "GitHub"
-    ],
     "images": [],
     "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9z\"/><path d=\"m9 14 2 2 4-4\"/></svg>",
     "qualities": []
@@ -221,10 +182,6 @@ window.PROJECTS = [
     "course": "Artificial Intelligence",
     "semester": "Semester 2 · Year 2",
     "summary": "Developed an AI-driven recycling platform prototype that applies machine learning concepts to classify and sort recyclable materials.",
-    "tools": [
-      "VS Code",
-      "GitHub"
-    ],
     "images": [
       {
         "src": "assets/images/reloop-1.jpg",
