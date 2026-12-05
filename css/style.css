@@ -728,19 +728,7 @@ dialog.cv-modal::backdrop { background: rgba(13, 27, 26, 0.88); backdrop-filter:
 /* ---------- Project detail sections ---------- */
 .detail-block { margin-bottom: 3rem; }
 .detail-block p { max-width: 68ch; }
-.placeholder {
-  display: inline-block; padding: 0.55rem 0.9rem; border: 2px dashed var(--amber); border-radius: 12px;
-  background: rgba(242, 181, 68, 0.14); color: var(--fg); font-size: 0.95rem;
-}
-.placeholder::before {
-  content: "Placeholder"; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
-  background: var(--amber); color: var(--ink); padding: 0.1rem 0.5rem; border-radius: 999px; margin-right: 0.6rem;
-}
 
-/* ---------- Design decisions ---------- */
-.design-card .tag { margin-bottom: 0.7rem; }
-.design-card .where { margin-top: 0.8rem; font-size: 0.95rem; color: var(--fg-muted); }
-.design-card .where strong { color: var(--fg); }
 
 @media (prefers-reduced-motion: reduce) {
   .btn::before { transition: none; }
@@ -748,3 +736,54 @@ dialog.cv-modal::backdrop { background: rgba(13, 27, 26, 0.88); backdrop-filter:
   .btn:active { transform: none; }
   .skill-card:hover, .skill-tile:hover, .dean-badge:hover, .chip:hover, .icon-link:hover { transform: none; }
 }
+
+/* ==========================================================================
+   Command palette, card glow, typing, projects search
+   ========================================================================== */
+.kbd-hint { font-size: 0.85rem; color: var(--fg-muted); }
+kbd {
+  font-family: var(--font-mono); font-size: 0.78em; padding: 0.1em 0.45em; border-radius: 6px;
+  border: 1px solid var(--rule); border-bottom-width: 2px; background: var(--surface); color: var(--fg);
+}
+dialog.palette {
+  border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); color: var(--fg);
+  padding: 0; width: min(600px, 92vw); margin-top: 12vh; overflow: hidden;
+}
+dialog.palette::backdrop { background: rgba(13, 27, 26, 0.8); backdrop-filter: blur(3px); }
+.palette-input {
+  width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--fg);
+  font: 1.1rem var(--font-body); padding: 1.1rem 1.3rem; min-height: 56px;
+}
+.palette-input:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 0; }
+.palette-list { list-style: none; margin: 0; padding: 0.5rem; max-height: 50vh; overflow-y: auto; }
+.palette-list li[role=option] {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 0.9rem;
+  border-radius: 10px; cursor: pointer; min-height: 46px;
+}
+.palette-list li[aria-selected=true] { background: var(--ink); color: #EDF2EF; }
+.pal-type { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+.pal-empty { padding: 0.9rem; color: var(--fg-muted); }
+.palette-foot { margin: 0; padding: 0.6rem 1rem; border-top: 1px solid var(--rule); color: var(--fg-muted); font-size: 0.82rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+.card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(20, 184, 166, 0.16), transparent 70%);
+  transition: opacity 0.3s;
+}
+.card:hover::after { opacity: 1; }
+
+.role.typing { min-height: 2.8em; }
+.caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: var(--accent-text); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.search-row { margin-bottom: 1rem; }
+.search-row input {
+  width: 100%; max-width: 460px; font: 1rem var(--font-body); color: var(--fg); background: var(--surface);
+  border: 2px solid var(--rule); border-radius: 999px; padding: 0.7rem 1.2rem; min-height: 50px;
+}
+.search-row input:hover { border-color: var(--accent); }
+.search-row input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--accent); }
+.empty-state { text-align: center; padding: 3rem 1rem; border: 2px dashed var(--rule); border-radius: var(--radius); color: var(--fg-muted); }
+.empty-state[hidden], #project-grid[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .card::after { display: none; } .caret { display: none; } }

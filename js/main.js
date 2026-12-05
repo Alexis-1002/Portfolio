@@ -162,23 +162,39 @@
     }
   }
 
-  /* ---------- Projects filter ---------- */
+  /* ---------- Projects: chips + live search + empty state ---------- */
   var filterBar = $("[data-filters]");
   if (filterBar) {
     var cards = $$("[data-year]");
-    var count = $("#result-count");
-    filterBar.addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-filter]");
-      if (!btn) return;
-      $$("button[data-filter]", filterBar).forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      var f = btn.getAttribute("data-filter");
+    var count = $("#result-count"), search = $("#proj-search"), empty = $("#empty-state"), grid = $("#project-grid");
+    var current = "all";
+    var applyFilters = function () {
+      var q = search ? search.value.trim().toLowerCase() : "";
       var shown = 0;
       cards.forEach(function (card) {
-        var match = f === "all" || card.getAttribute("data-year") === f || (f === "shots" && card.hasAttribute("data-shots")) || (f === "text" && !card.hasAttribute("data-shots"));
+        var chip = current === "all" || card.getAttribute("data-year") === current || (current === "shots" && card.hasAttribute("data-shots")) || (current === "text" && !card.hasAttribute("data-shots"));
+        var text = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+        var match = chip && text;
         card.hidden = !match;
         if (match) shown++;
       });
       if (count) count.textContent = "Showing " + shown + " of " + cards.length + " projects";
+      if (empty) empty.hidden = shown !== 0;
+      if (grid) grid.hidden = shown === 0;
+    };
+    filterBar.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      $$("button[data-filter]", filterBar).forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      current = btn.getAttribute("data-filter");
+      applyFilters();
+    });
+    if (search) search.addEventListener("input", applyFilters);
+    var clr = $("#clear-filters");
+    if (clr) clr.addEventListener("click", function () {
+      current = "all"; if (search) search.value = "";
+      $$("button[data-filter]", filterBar).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === "all")); });
+      applyFilters(); if (search) search.focus();
     });
   }
 
@@ -410,14 +426,13 @@
         shots = '<div class="gallery">' + p.images.map(function (im, n) {
           return '<figure class="shot reveal"><button type="button" data-lightbox="' + esc(im.src) + '" data-alt="' + esc(im.alt) + '" aria-label="Enlarge screenshot ' + (n + 1) + ': ' + esc(im.alt) + '">' +
             '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy"></button>' +
-            '<figcaption>Screenshot ' + (n + 1) + " of " + p.images.length + " — select to enlarge</figcaption></figure>";
+            '<figcaption>' + (im.caption ? esc(im.caption) + " (" + (n + 1) + " of " + p.images.length + ") — select to enlarge" : 'Screenshot ' + (n + 1) + " of " + p.images.length + " — select to enlarge") + '</figcaption></figure>';
         }).join("") + "</div>";
       } else {
         shots = '<div class="text-hero" role="img" aria-label="' + esc(p.title) + ' icon">' + p.iconSvg + "</div>" +
           '<p class="lead" style="margin-top:1rem">This project is presented as a written summary. No screenshot is available for it yet.</p>';
       }
 
-      var ph = function (t) { return '<p><span class="placeholder">' + esc(t) + "</span></p>"; };
       var block = function (title, inner) {
         return '<section class="section detail-block reveal"><h2 class="section-title">' + title + "</h2>" + inner + "</section>";
       };
@@ -428,17 +443,11 @@
         '<div class="tags"><span class="tag">' + esc(p.course) + '</span><span class="tag">' + esc(p.semester) + "</span></div>";
 
       var roleHtml = (p.mode ? "<p>" + (p.mode === "solo" ? "Solo project." : "Team project.") + "</p>" : "") + paras(p.role);
-      if (!p.role.length) roleHtml += ph("Add: what I personally did on this project.");
-      if (!p.mode) roleHtml += ph("Add: whether this was a solo or team project (needs confirming).");
 
       var skills = p.qualities.length
         ? '<section class="section reveal"><h2 class="section-title">Qualities shown</h2><div class="tags">' +
           p.qualities.map(function (q) { return '<a class="tag" href="qualities.html#' + q.id + '">' + esc(q.label) + "</a>"; }).join("") + "</div></section>"
         : "";
-
-      var githubHtml = p.github
-        ? '<p><a class="btn" href="' + esc(p.github) + '" target="_blank" rel="noopener noreferrer">View on GitHub ' + "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg>" + '<span class="sr-only"> (opens in a new tab)</span></a></p>'
-        : ph("Add: GitHub repository link for this project.");
 
       var prev = list[(idx - 1 + list.length) % list.length];
       var next = list[(idx + 1) % list.length];
@@ -449,10 +458,9 @@
         '<h1 class="page-title">' + accentTitle(p.title) + "</h1>" +
         '<div class="tags"><span class="tag">' + esc(p.semester) + '</span><span class="tag muted">' + (p.images.length ? p.images.length + " screenshot" + (p.images.length > 1 ? "s" : "") : "Written summary") + "</span></div></div>" +
         block("Overview", overview) +
-        block("My role", roleHtml) +
-        block("What I built", shots + (p.built ? "<p>" + esc(p.built) + "</p>" : ph("Add: main features and the languages or tools used."))) +
-        block("What I learned", p.learned.length ? paras(p.learned) : ph("Add: what I learned from this project.")) +
-        block("GitHub", githubHtml) +
+        (roleHtml ? block("My role", roleHtml) : "") +
+        block("What I built", shots) +
+        (p.learned.length ? block("What I learned", paras(p.learned)) : "") +
         skills +
         '<nav class="pager" aria-label="Other projects">' +
         '<a class="card prev" href="project-detail.html?p=' + prev.slug + '"><small>&larr; Previous</small><span>' + esc(prev.title) + "</span></a>" +
@@ -467,5 +475,125 @@
         o2.observe(el);
       });
     }
+  }
+
+  /* ---------- Hero typing effect (static text when reduced motion) ---------- */
+  var roleEl = $(".hero .role");
+  if (roleEl && !reduceMotion) {
+    var lines = [
+      "Computer Science (Software Development) student at UTeM",
+      "I build software across algorithms, operating systems, distributed systems, and AI",
+      "Looking for a software development internship"
+    ];
+    var staticText = roleEl.textContent;
+    roleEl.textContent = "";
+    var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = staticText;
+    var typed = document.createElement("span"); typed.setAttribute("aria-hidden", "true");
+    var caret = document.createElement("span"); caret.className = "caret"; caret.setAttribute("aria-hidden", "true");
+    roleEl.appendChild(sr); roleEl.appendChild(typed); roleEl.appendChild(caret);
+    roleEl.classList.add("typing");
+    var li = 0, ci = 0, del = false;
+    var tick = function () {
+      var line = lines[li];
+      if (!del) {
+        ci++; typed.textContent = line.slice(0, ci);
+        if (ci === line.length) { del = true; return setTimeout(tick, 2200); }
+        return setTimeout(tick, 45);
+      }
+      ci--; typed.textContent = line.slice(0, ci);
+      if (ci === 0) { del = false; li = (li + 1) % lines.length; return setTimeout(tick, 400); }
+      setTimeout(tick, 22);
+    };
+    tick();
+  }
+
+  /* ---------- Cursor-following glow on cards ---------- */
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target.closest && e.target.closest(".card");
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  /* ---------- Command palette (Ctrl+K or /) ---------- */
+  if (typeof HTMLDialogElement !== "undefined") {
+    var items = [
+      { t: "Home", k: "page index start", h: "index.html", type: "Page" },
+      { t: "About", k: "page me skills tools languages", h: "about.html", type: "Page" },
+      { t: "Academic", k: "page education uteM certificate dean's list", h: "academic.html", type: "Page" },
+      { t: "Projects", k: "page work", h: "projects.html", type: "Page" },
+      { t: "Qualities", k: "page strengths", h: "qualities.html", type: "Page" },
+      { t: "Contact", k: "page email message linkedin github talk", h: "contact.html", type: "Page" }
+    ];
+    (window.PROJECTS || []).forEach(function (p) {
+      items.push({ t: p.title, k: p.course + " " + p.semester + " project", h: "project-detail.html?p=" + p.slug, type: "Project" });
+    });
+    items.push({ t: "Download CV", k: "resume pdf cv", h: "assets/Muhammad-Iskandar-CV.pdf", type: "Action", dl: true });
+
+    var pal = document.createElement("dialog");
+    pal.className = "palette"; pal.setAttribute("aria-label", "Command palette");
+    pal.innerHTML = '<input class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search pages, projects and actions" placeholder="Jump to a page, project or action…" autocomplete="off" spellcheck="false">' +
+      '<ul class="palette-list" id="palette-list" role="listbox" aria-label="Results"></ul>' +
+      '<p class="palette-foot"><span class="sr-only" role="status" aria-live="polite" id="palette-status"></span><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> go <kbd>Esc</kbd> close</p>';
+    document.body.appendChild(pal);
+    var pIn = $(".palette-input", pal), pList = $(".palette-list", pal), pStat = $("#palette-status", pal);
+    var shown = [], sel = 0, pTrigger = null;
+
+    var render = function () {
+      var q = pIn.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      shown = items.filter(function (it) {
+        var hay = (it.t + " " + it.k + " " + it.type).toLowerCase();
+        return q.every(function (w) { return hay.indexOf(w) !== -1; });
+      });
+      sel = Math.min(sel, Math.max(shown.length - 1, 0));
+      pList.innerHTML = "";
+      shown.forEach(function (it, i) {
+        var li = document.createElement("li");
+        li.id = "pal-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", String(i === sel));
+        li.innerHTML = '<span class="pal-title"></span><span class="pal-type"></span>';
+        li.firstChild.textContent = it.t; li.lastChild.textContent = it.type;
+        li.addEventListener("click", function () { go(it); });
+        li.addEventListener("mousemove", function () { if (sel !== i) { sel = i; mark(); } });
+        pList.appendChild(li);
+      });
+      if (!shown.length) pList.innerHTML = '<li class="pal-empty" role="presentation">No matches</li>';
+      pStat.textContent = shown.length + (shown.length === 1 ? " result" : " results");
+      mark();
+    };
+    var mark = function () {
+      $$("[role=option]", pList).forEach(function (li, i) { li.setAttribute("aria-selected", String(i === sel)); });
+      var cur = $("#pal-" + sel, pList);
+      if (cur) { pIn.setAttribute("aria-activedescendant", "pal-" + sel); cur.scrollIntoView({ block: "nearest" }); }
+      else pIn.removeAttribute("aria-activedescendant");
+    };
+    var go = function (it) {
+      pal.close();
+      if (it.dl) {
+        var a = document.createElement("a"); a.href = it.h; a.download = ""; document.body.appendChild(a); a.click(); a.remove();
+      } else window.location.href = it.h;
+    };
+    var openPal = function () {
+      if (pal.open) return;
+      pTrigger = document.activeElement; pIn.value = ""; sel = 0; render(); pal.showModal(); pIn.focus();
+    };
+    pIn.addEventListener("input", function () { sel = 0; render(); });
+    pal.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (shown.length) { sel = (sel + 1) % shown.length; mark(); } }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (shown.length) { sel = (sel - 1 + shown.length) % shown.length; mark(); } }
+      else if (e.key === "Enter") { e.preventDefault(); if (shown[sel]) go(shown[sel]); }
+      else if (e.key === "Tab") { e.preventDefault(); pIn.focus(); }
+    });
+    pal.addEventListener("click", function (e) { if (e.target === pal) pal.close(); });
+    pal.addEventListener("close", function () { if (pTrigger && pTrigger.focus && document.contains(pTrigger)) pTrigger.focus(); });
+    document.addEventListener("keydown", function (e) {
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) || e.target.isContentEditable;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPal(); }
+      else if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector("dialog[open]")) { e.preventDefault(); openPal(); }
+    });
+    var hint = $(".kbd-hint");
+    if (hint) { hint.style.cursor = "pointer"; hint.addEventListener("click", openPal); }
   }
 })();
