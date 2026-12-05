@@ -598,3 +598,153 @@ dialog.lightbox p { margin: 0.8rem 0 0; color: var(--fg-muted); text-align: cent
   body { background: #fff; color: #000; }
   .panel { position: static; }
 }
+
+/* ==========================================================================
+   Retheme additions: buttons, skills, form, CV modal, academic, design cards
+   ========================================================================== */
+
+/* ---------- Button hover / focus / pressed ---------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fg);
+  transform: scaleX(0); transform-origin: left center; transition: transform 0.35s var(--ease);
+}
+.btn-primary::before { background: var(--ink); }
+.panel .btn-primary::before { background: #EDF2EF; }
+.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
+.btn:hover, .btn:focus-visible { box-shadow: 0 12px 26px -10px rgba(15, 118, 110, 0.55), 0 0 0 4px rgba(20, 184, 166, 0.16); }
+.btn:hover { background: transparent; }
+.btn-primary:hover { background: var(--accent); }
+.btn:hover { color: var(--bg); }
+.panel .btn:hover { color: var(--ink); }
+.btn-primary:hover { color: #EDF2EF; }
+.panel .btn-primary:hover { color: var(--ink); }
+.btn svg { transition: transform 0.28s var(--ease); }
+.btn:hover svg, .btn:focus-visible svg { transform: translateX(5px); }
+.btn.btn-icon-down:hover svg { transform: translateY(3px); }
+.btn:focus-visible, .chip:focus-visible, .icon-link:focus-visible, .lightbox-close:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 999px;
+}
+.btn:active { transform: translateY(0) scale(0.97); box-shadow: 0 2px 6px -2px rgba(13, 27, 26, 0.4); transition-duration: 0.08s; }
+.btn:active::before { transform: scaleX(1); }
+.chip:active, .icon-link:active, .lightbox-close:active { transform: scale(0.95); transition-duration: 0.08s; }
+.chip:hover { box-shadow: 0 8px 18px -10px rgba(15, 118, 110, 0.6); }
+.icon-link:hover, .icon-link:focus-visible { box-shadow: 0 8px 18px -8px rgba(13, 27, 26, 0.5); color: #EDF2EF; background: var(--ink); }
+.project-card .more svg, .focus-link svg, .q-link svg { transition: transform 0.25s var(--ease); }
+.focus-link:hover svg, .q-link:hover svg { transform: translateX(5px); }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+
+/* ---------- Skills ---------- */
+.skills .filters { margin-bottom: 1rem; }
+.skill-cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.skill-card { padding: 1.4rem; }
+.skill-card[hidden] { display: none; }
+.skill-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.skill-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; margin-bottom: 1rem; }
+.skill-card-head h3 { margin: 0; font-size: 1.2rem; }
+.skill-count { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); white-space: nowrap; }
+.skill-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 118px), 1fr)); }
+.skill-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 0.45rem; text-align: center;
+  padding: 0.8rem 0.4rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 14px;
+  font-size: 0.88rem; font-weight: 600; line-height: 1.2;
+  transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s;
+}
+.skill-tile:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 20px -12px rgba(15, 118, 110, 0.6); }
+.skill-icon { width: 34px; height: 34px; display: grid; place-items: center; }
+.skill-icon img, .skill-icon svg { width: 34px; height: 34px; object-fit: contain; }
+.skill-icon .fallback {
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px;
+  background: var(--ink); color: #14B8A6; font: 700 0.78rem var(--font-mono);
+}
+.skills-home .skill-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 0.8rem; }
+.skills-home .skill-card { padding: 1rem; }
+.skills-home .skill-card-head { margin: 0; flex-direction: column; gap: 0.2rem; align-items: flex-start; }
+.skills-home a.skill-card { display: block; text-decoration: none; color: var(--fg); }
+.skills-home a.skill-card:hover { background: var(--surface-hover); }
+
+/* ---------- Home: learning / looking for ---------- */
+.now-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.now-card .label-mono { display: block; margin-bottom: 0.6rem; }
+.now-card ul.tags { list-style: none; padding: 0; margin: 0.8rem 0 0; }
+
+/* ---------- Contact form ---------- */
+.talk-form { display: grid; gap: 1.2rem; max-width: 680px; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.field label .req { color: var(--accent-text); }
+.field input, .field textarea {
+  width: 100%; font: 1rem var(--font-body); color: var(--fg); background: var(--surface);
+  border: 2px solid var(--rule); border-radius: 14px; padding: 0.8rem 1rem; min-height: 50px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { min-height: 160px; resize: vertical; }
+.field input:hover, .field textarea:hover { border-color: var(--accent); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--accent); }
+.field.invalid input, .field.invalid textarea { border-color: #B3261E; }
+.field.valid input, .field.valid textarea { border-color: var(--accent); }
+.field-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.35rem; min-height: 1.4rem; font-size: 0.9rem; }
+.field-error { color: #B3261E; font-weight: 600; }
+.char-count { font-family: var(--font-mono); font-size: 0.78rem; color: var(--fg-muted); margin-left: auto; }
+.char-count.ok { color: var(--accent-text); }
+.form-success {
+  display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem 1.2rem; border-radius: 14px;
+  background: var(--ink); color: #EDF2EF; border: 2px solid var(--amber); max-width: 680px;
+}
+.form-success[hidden] { display: none; }
+.form-success svg { width: 24px; height: 24px; color: #14B8A6; flex: none; margin-top: 2px; }
+.form-success p { margin: 0; }
+.form-success a { color: #14B8A6; }
+.cv-row { margin-top: 1.2rem; }
+
+/* ---------- CV modal ---------- */
+dialog.cv-modal {
+  border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); color: var(--fg);
+  padding: 1rem; width: min(960px, 94vw); max-height: 94vh; overflow: auto;
+}
+dialog.cv-modal::backdrop { background: rgba(13, 27, 26, 0.88); backdrop-filter: blur(4px); }
+.cv-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+.cv-modal-bar h2 { font-size: 1.3rem; margin: 0; }
+.cv-modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.cv-modal .btn, .cv-modal .lightbox-close { min-height: 46px; padding: 0.4rem 1.2rem; margin: 0; }
+.cv-frame { width: 100%; height: min(75vh, 900px); border: 1px solid var(--rule); border-radius: 10px; background: #fff; display: block; }
+.cv-fallback { display: none; }
+@media (max-width: 700px), (pointer: coarse) {
+  .cv-frame { display: none; }
+  .cv-fallback { display: block; }
+}
+
+/* ---------- Academic ---------- */
+.dean-row { display: flex; flex-wrap: wrap; gap: 0.8rem; list-style: none; padding: 0; margin: 0; }
+.dean-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1.1rem 0.6rem 0.7rem;
+  border-radius: 999px; background: var(--ink); color: #EDF2EF; border: 2px solid var(--amber); font-weight: 600;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.dean-badge:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -10px rgba(242, 181, 68, 0.7); }
+.dean-badge svg { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--amber); color: var(--ink); flex: none; }
+.dean-badge small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: #A9BFBA; }
+.cert-open:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+/* ---------- Project detail sections ---------- */
+.detail-block { margin-bottom: 3rem; }
+.detail-block p { max-width: 68ch; }
+.placeholder {
+  display: inline-block; padding: 0.55rem 0.9rem; border: 2px dashed var(--amber); border-radius: 12px;
+  background: rgba(242, 181, 68, 0.14); color: var(--fg); font-size: 0.95rem;
+}
+.placeholder::before {
+  content: "Placeholder"; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--amber); color: var(--ink); padding: 0.1rem 0.5rem; border-radius: 999px; margin-right: 0.6rem;
+}
+
+/* ---------- Design decisions ---------- */
+.design-card .tag { margin-bottom: 0.7rem; }
+.design-card .where { margin-top: 0.8rem; font-size: 0.95rem; color: var(--fg-muted); }
+.design-card .where strong { color: var(--fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before { transition: none; }
+  .btn:hover svg, .btn:focus-visible svg, .focus-link:hover svg, .q-link:hover svg { transform: none; }
+  .btn:active { transform: none; }
+  .skill-card:hover, .skill-tile:hover, .dean-badge:hover, .chip:hover, .icon-link:hover { transform: none; }
+}

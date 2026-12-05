@@ -182,24 +182,39 @@
     });
   }
 
-  /* ---------- Tools I've used: category filter ---------- */
-  $$("[data-tool-filters]").forEach(function (bar) {
-    var scope = bar.closest(".tools-used") || document;
-    var chips = $$(".tool-chip", scope);
-    var status = $(".tool-count", scope);
+  /* ---------- Skills: category filter chips + icon fallback ---------- */
+  $$("[data-skill-filters]").forEach(function (bar) {
+    var scope = bar.closest(".skills") || document;
+    var cards = $$(".skill-card", scope);
+    var status = $(".skill-status", scope);
     bar.addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-tool-filter]");
+      var btn = e.target.closest("button[data-skill-filter]");
       if (!btn) return;
-      $$("button[data-tool-filter]", bar).forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      var f = btn.getAttribute("data-tool-filter");
+      $$("button[data-skill-filter]", bar).forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      var f = btn.getAttribute("data-skill-filter");
       var shown = 0;
-      chips.forEach(function (c) {
+      cards.forEach(function (c) {
         var match = f === "all" || c.getAttribute("data-cat") === f;
         c.hidden = !match;
         if (match) shown++;
       });
-      if (status) status.textContent = "Showing " + shown + " of " + chips.length + " tools";
+      if (status) status.textContent = "Showing " + shown + " of " + cards.length + " categories";
     });
+  });
+
+  // If a Devicon image fails (offline, blocked CDN), swap it for a text badge.
+  function iconFallback(img) {
+    var span = document.createElement("span");
+    span.className = "fallback";
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = img.getAttribute("data-fallback") || "?";
+    if (img.parentNode) img.parentNode.replaceChild(span, img);
+  }
+  document.addEventListener("error", function (e) {
+    if (e.target && e.target.tagName === "IMG" && e.target.hasAttribute("data-fallback")) iconFallback(e.target);
+  }, true);
+  $$("img[data-fallback]").forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0 && img.src) iconFallback(img);
   });
 
   /* ---------- Lightbox (images) ---------- */
@@ -225,6 +240,94 @@
       var t = e.target.closest("[data-lightbox]");
       if (t) window.open(t.getAttribute("data-lightbox"), "_blank", "noopener");
     });
+  }
+
+  /* ---------- CV modal (focus trapped, Esc / outside click closes) ---------- */
+  var cvDlg = $("#cv-modal");
+  if (cvDlg && typeof cvDlg.showModal === "function") {
+    var cvFrame = $(".cv-frame", cvDlg), cvTrigger = null;
+    var focusables = function () {
+      return $$("a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex='-1'])", cvDlg).filter(function (el) { return el.offsetParent !== null; });
+    };
+    $$("[data-cv-open]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        cvTrigger = b;
+        if (cvFrame && !cvFrame.getAttribute("src")) cvFrame.setAttribute("src", cvFrame.getAttribute("data-src"));
+        cvDlg.showModal();
+      });
+    });
+    $$("[data-cv-close]", cvDlg).forEach(function (b) { b.addEventListener("click", function () { cvDlg.close(); }); });
+    cvDlg.addEventListener("click", function (e) { if (e.target === cvDlg) cvDlg.close(); });
+    cvDlg.addEventListener("close", function () { if (cvTrigger) cvTrigger.focus(); });
+    cvDlg.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === cvDlg)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  } else {
+    // No <dialog> support: View CV simply opens the PDF.
+    $$("[data-cv-open]").forEach(function (b) {
+      b.addEventListener("click", function () { window.open("assets/Muhammad-Iskandar-CV.pdf", "_blank", "noopener"); });
+    });
+  }
+
+  /* ---------- Contact form: live validation, counter, mailto ---------- */
+  var form = $("#talk-form");
+  if (form) {
+    var MIN = 30, TO = "iskandaralex2005@gmail.com";
+    var fName = $("#f-name"), fEmail = $("#f-email"), fMsg = $("#f-message");
+    var counter = $("#f-message-count"), success = $("#form-success"), successText = $("#form-success-text");
+    var touched = {};
+    var checks = {
+      name: function () { return fName.value.trim() ? "" : "Please enter your name."; },
+      email: function () {
+        var v = fEmail.value.trim();
+        if (!v) return "Please enter your email address.";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter a valid email address, like name@example.com.";
+      },
+      message: function () {
+        var n = fMsg.value.trim().length;
+        if (!n) return "Please write a message.";
+        return n < MIN ? "Your message needs at least " + MIN + " characters (" + (MIN - n) + " more)." : "";
+      }
+    };
+    var inputs = { name: fName, email: fEmail, message: fMsg };
+    function show(key) {
+      var input = inputs[key], wrap = input.closest(".field"), err = $("#f-" + key + "-err");
+      var msg = checks[key]();
+      var visible = touched[key];
+      err.textContent = visible ? msg : "";
+      wrap.classList.toggle("invalid", visible && !!msg);
+      wrap.classList.toggle("valid", visible && !msg);
+      input.setAttribute("aria-invalid", String(visible && !!msg));
+      return msg;
+    }
+    function count() {
+      var n = fMsg.value.trim().length;
+      counter.textContent = n + " / " + MIN + " minimum";
+      counter.classList.toggle("ok", n >= MIN);
+    }
+    Object.keys(inputs).forEach(function (k) {
+      inputs[k].addEventListener("input", function () { touched[k] = true; show(k); if (k === "message") count(); });
+      inputs[k].addEventListener("blur", function () { touched[k] = true; show(k); });
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      Object.keys(inputs).forEach(function (k) { touched[k] = true; if (show(k) && !firstBad) firstBad = inputs[k]; });
+      success.hidden = true;
+      if (firstBad) { firstBad.focus(); return; }
+      var name = fName.value.trim(), from = fEmail.value.trim(), msg = fMsg.value.trim();
+      var subject = "Portfolio message from " + name;
+      var body = msg + "\n\n--\nName: " + name + "\nReply to: " + from;
+      window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      successText.textContent = "Thanks, " + name + "! Your email app should now be open with your message filled in. Press Send there to deliver it. If nothing opened, write to " + TO + " directly.";
+      success.hidden = false;
+    });
+    count();
   }
 
   /* ---------- Copy email with visible feedback ---------- */
@@ -314,10 +417,28 @@
           '<p class="lead" style="margin-top:1rem">This project is presented as a written summary. No screenshot is available for it yet.</p>';
       }
 
+      var ph = function (t) { return '<p><span class="placeholder">' + esc(t) + "</span></p>"; };
+      var block = function (title, inner) {
+        return '<section class="section detail-block reveal"><h2 class="section-title">' + title + "</h2>" + inner + "</section>";
+      };
+      var paras = function (arr) { return arr.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join(""); };
+
+      var overview = (p.subtitle ? '<p class="lead">' + esc(p.subtitle) + "</p>" : "") +
+        "<p>" + esc(p.summary) + "</p>" +
+        '<div class="tags"><span class="tag">' + esc(p.course) + '</span><span class="tag">' + esc(p.semester) + "</span></div>";
+
+      var roleHtml = (p.mode ? "<p>" + (p.mode === "solo" ? "Solo project." : "Team project.") + "</p>" : "") + paras(p.role);
+      if (!p.role.length) roleHtml += ph("Add: what I personally did on this project.");
+      if (!p.mode) roleHtml += ph("Add: whether this was a solo or team project (needs confirming).");
+
       var skills = p.qualities.length
         ? '<section class="section reveal"><h2 class="section-title">Qualities shown</h2><div class="tags">' +
           p.qualities.map(function (q) { return '<a class="tag" href="qualities.html#' + q.id + '">' + esc(q.label) + "</a>"; }).join("") + "</div></section>"
         : "";
+
+      var githubHtml = p.github
+        ? '<p><a class="btn" href="' + esc(p.github) + '" target="_blank" rel="noopener noreferrer">View on GitHub ' + "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg>" + '<span class="sr-only"> (opens in a new tab)</span></a></p>'
+        : ph("Add: GitHub repository link for this project.");
 
       var prev = list[(idx - 1 + list.length) % list.length];
       var next = list[(idx + 1) % list.length];
@@ -326,10 +447,12 @@
         '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(p.title) + "</span></nav>" +
         '<div class="page-head reveal"><span class="eyebrow">' + esc(p.course) + "</span>" +
         '<h1 class="page-title">' + accentTitle(p.title) + "</h1>" +
-        (p.subtitle ? '<p class="lead">' + esc(p.subtitle) + "</p>" : "") +
-        '<div class="tags"><span class="tag">' + esc(p.semester) + '</span><span class="tag muted">' + (p.images.length ? p.images.length + " screenshot" + (p.images.length > 1 ? "s" : "") : "Written summary") + "</span></div>" +
-        '<p class="detail-summary">' + esc(p.summary) + "</p></div>" +
-        '<section class="section"><h2 class="section-title reveal">' + (p.images.length ? "Screenshots" : "Overview") + "</h2>" + shots + "</section>" +
+        '<div class="tags"><span class="tag">' + esc(p.semester) + '</span><span class="tag muted">' + (p.images.length ? p.images.length + " screenshot" + (p.images.length > 1 ? "s" : "") : "Written summary") + "</span></div></div>" +
+        block("Overview", overview) +
+        block("My role", roleHtml) +
+        block("What I built", shots + (p.built ? "<p>" + esc(p.built) + "</p>" : ph("Add: main features and the languages or tools used."))) +
+        block("What I learned", p.learned.length ? paras(p.learned) : ph("Add: what I learned from this project.")) +
+        block("GitHub", githubHtml) +
         skills +
         '<nav class="pager" aria-label="Other projects">' +
         '<a class="card prev" href="project-detail.html?p=' + prev.slug + '"><small>&larr; Previous</small><span>' + esc(prev.title) + "</span></a>" +
